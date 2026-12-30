@@ -670,7 +670,7 @@ img { display: block; max-width: 100%; }
 /* StokMate icon polish: local SVG line icons, inspired by modern marketplace icon sets. */
 .brand-mark {
   font-size: 0 !important;
-  background-image: url('../seller/icons/spark.svg') !important;
+  background-image: url('./icons/spark.svg') !important;
   background-position: center;
   background-repeat: no-repeat;
   background-size: 22px 22px;
@@ -688,10 +688,11 @@ img { display: block; max-width: 100%; }
   background-repeat: no-repeat;
   background-size: contain;
 }
-.portal-actions .location-control > span:first-child { background-image: url('../seller/icons/location.svg'); }
-.portal-actions .account-control > span:first-child { background-image: url('../seller/icons/user.svg'); }
-.portal-actions .cart-control > span:first-child { background-image: url('../seller/icons/cart.svg'); }
-.hero-search .search-icon { font-size: 0 !important; width: 18px; height: 18px; display: inline-block; background: url('../seller/icons/search.svg') center/contain no-repeat; }
+.portal-actions .location-control > span:first-child { background-image: url('./icons/location.svg'); }
+.portal-actions .account-control > span:first-child { background-image: url('./icons/user.svg'); }
+.portal-actions .cart-control > span:first-child { background-image: url('./icons/cart.svg'); }
+.hero-search .search-icon { font-size: 0 !important; width: 18px; height: 18px; display: inline-block; background: url('./icons/search.svg') center/contain no-repeat; }
+
 
 
 .shop-live-status { display: flex; align-items: center; justify-content: space-between; gap: 7px; margin-top: 9px; color: var(--ink-faint); font-size: 8px; }
