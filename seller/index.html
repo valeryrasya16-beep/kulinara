@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KULINARA — Seller Control Center</title>
+  <meta name="description" content="Workspace seller KULINARA untuk rekomendasi restock bahan baku dan procurement warung." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/jpeg" href="../logo.jpeg" />
+  <link rel="apple-touch-icon" href="../logo.jpeg" />
+</head>
+<body>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="ambient-orb orb-one" aria-hidden="true"></div>
+  <div class="ambient-orb orb-two" aria-hidden="true"></div>
+  <div class="spark-field" id="sparkField" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><img src="../logo.jpeg" alt="KULINARA" /></div>
+        <div class="brand-copy">
+          <strong>KULINARA</strong>
+          <span>Seller Control</span>
+        </div>
+        <button class="mobile-sidebar-close" id="closeSidebarBtn" type="button" aria-label="Tutup menu">×</button>
+      </div>
+
+      <div class="workspace">
+        <div class="workspace-avatar">-</div>
+        <div class="workspace-copy">
+          <strong>Memuat toko...</strong>
+          <span>Menunggu data akun</span>
+        </div>
+        <span class="workspace-chevron" data-icon="chevron-down"></span>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Workspace</div>
+        <div class="nav-list">
+          <button class="nav-link active" data-view="overview" type="button"><span class="icon" data-icon="grid"></span><span>Ringkasan</span></button>
+          <button class="nav-link" data-view="inventory" type="button"><span class="icon" data-icon="boxes"></span><span>Inventaris</span><span class="nav-count">0</span></button>
+          <button class="nav-link" data-view="procurement" type="button"><span class="icon" data-icon="cart"></span><span>Pembelian Bahan Baku</span></button>
+          <button class="nav-link" data-view="audit" type="button"><span class="icon" data-icon="activity"></span><span>Riwayat Aktivitas</span></button>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Quick access</div>
+        <div class="nav-list">
+          <button class="nav-link" data-action="run-audit" type="button"><span class="icon" data-icon="scan"></span><span>Jalankan Audit</span></button>
+          <button class="nav-link" data-action="open-po" type="button"><span class="icon" data-icon="clipboard"></span><span>Draf PO</span></button>
+          <button class="nav-link" data-action="open-command" type="button"><span class="icon" data-icon="command"></span><span>Command Center</span></button>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="agent-mini">
+          <span class="pulse-dot"></span>
+          <div>
+            <strong>Agent siap bekerja</strong>
+            <span>Menunggu sinkronisasi...</span>
+          </div>
+        </div>
+        <div class="sidebar-foot"><span>SUPABASE</span><span>v0.8.4</span></div>
+      </div>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Buka menu navigasi"><span data-icon="menu"></span></button>
+          <div class="topbar-title">
+            <span class="eyebrow">KULINARA / Workspace</span>
+            <h1 id="pageHeading">Ringkasan operasional</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="command-trigger" data-action="open-command" type="button"><span class="search-icon" data-icon="search"></span><span>Perintah cepat</span><kbd>⌘ K</kbd></button>
+          <button class="icon-button" id="notificationButton" type="button" aria-label="Buka notifikasi"><span data-icon="bell"></span><i class="notification-dot"></i></button>
+          <button class="profile-button" data-market-action="account" type="button" aria-label="Buka akun"><span class="profile-avatar">-</span><span>Akun</span><span data-icon="chevron-down"></span></button>
+        </div>
+      </header>
+
+      <div class="seller-data-shell is-locked" id="sellerSecureArea" aria-label="Data seller terkunci">
+        <div class="seller-lock-overlay" id="sellerLockOverlay" role="status" aria-live="polite">
+          <div class="seller-lock-card">
+            <span class="seller-lock-icon" aria-hidden="true">⌕</span>
+            <span class="modal-eyebrow">SELLER ACCESS</span>
+            <h2>Login untuk membuka data</h2>
+            <p>Dashboard inventaris, pembelian bahan baku, riwayat aktivitas, marketplace, dan pesanan disamarkan sampai sesi login berhasil diverifikasi.</p>
+            <button class="primary-btn" data-market-action="account" type="button">Login seller <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <div class="content-scroll" id="contentScroll">
+        <section class="view active" id="overviewView" data-view-panel="overview">
+          <div class="welcome-row">
+            <div class="welcome-copy">
+              <span class="kicker">MEMUAT TANGGAL...</span>
+              <h2>Selamat datang<span style="color:var(--pink)">.</span></h2>
+              <p>Memuat ringkasan bahan baku dan operasional toko dari database...</p>
+            </div>
+            <div class="welcome-actions">
+              <button class="secondary-btn" data-action="open-inventory" type="button"><span data-icon="list"></span>Lihat inventaris</button>
+              <button class="primary-btn" data-action="run-audit" type="button"><span class="btn-icon"><span data-icon="scan"></span></span>Jalankan Audit Stok</button>
+            </div>
+          </div>
+
+          <div class="filter-row" aria-label="Filter periode dashboard">
+            <span class="filter-label">Periode</span>
+            <button class="filter-chip active" type="button" data-period="today">Hari ini</button>
+            <button class="filter-chip" type="button" data-period="week">7 hari</button>
+            <button class="filter-chip" type="button" data-period="month">Bulan ini</button>
+            <span class="filter-label" style="margin-left:10px">Cabang</span>
+            <button class="filter-chip active" type="button" data-branch="all"><span class="chip-dot"></span>Semua cabang</button>
+            <button class="filter-chip" type="button" data-branch="pusat">Cabang utama</button>
+          </div>
+
+          <div class="stats-grid" id="statsGrid">
+            <article class="stat-card" style="--stat-color:var(--mint);--stat-glow:rgba(104,240,188,.13)">
+              <div class="stat-top"><span class="stat-label">Total SKU aktif</span><span class="stat-icon" data-icon="boxes"></span></div>
+              <div class="stat-value" id="statTotalSku">0</div>
+              <div class="stat-foot"><span class="stat-delta" data-icon="arrow-up">0</span><span>dibanding minggu lalu</span></div>
+            </article>
+            <article class="stat-card" style="--stat-color:var(--pink);--stat-glow:rgba(251,207,232,.12)">
+              <div class="stat-top"><span class="stat-label">Stok perlu perhatian</span><span class="stat-icon" data-icon="alert"></span></div>
+              <div class="stat-value" id="statCritical">0</div>
+              <div class="stat-foot"><span class="stat-delta down" data-icon="arrow-down">0</span><span>sejak audit terakhir</span></div>
+            </article>
+            <article class="stat-card" style="--stat-color:var(--blue);--stat-glow:rgba(51,140,237,.14)">
+              <div class="stat-top"><span class="stat-label">Belanja bulan ini</span><span class="stat-icon" data-icon="wallet"></span></div>
+              <div class="stat-value" id="statMonthlySpend">Rp 0</div>
+              <div class="stat-foot"><span class="stat-delta" data-icon="arrow-down">0%</span><span>lebih hemat dari target</span></div>
+            </article>
+            <article class="stat-card" style="--stat-color:var(--yellow);--stat-glow:rgba(210,142,5,.12)">
+              <div class="stat-top"><span class="stat-label">Waktu dihemat agent</span><span class="stat-icon" data-icon="clock"></span></div>
+              <div class="stat-value" id="statTimeSaved">0 menit</div>
+              <div class="stat-foot"><span class="stat-delta" data-icon="arrow-up">0%</span><span>efisiensi minggu ini</span></div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel health-panel">
+              <div class="panel-header">
+                <div class="panel-title"><h3>Kesehatan stok</h3><p>Estimasi stock coverage berdasarkan moving average pemakaian 7 hari.</p></div>
+                <span class="micro-label" id="healthLiveTime">LIVE</span>
+              </div>
+              <div class="health-content">
+                <div>
+                  <div class="health-ring-wrap">
+                    <div class="health-ring" id="healthRing"></div>
+                    <div class="health-ring-copy"><strong id="healthPercent">0%</strong><span>stok dalam<br />level aman</span></div>
+                  </div>
+                  <p class="health-caption" id="healthCaption">Belum ada riwayat audit</p>
+                </div>
+                <div class="health-bars">
+                  <div class="meter-row"><div class="meter-meta"><span><i class="status-symbol good">✓</i>Aman</span><strong id="meterGoodLabel">0 SKU · 0%</strong></div><div class="meter-track"><div class="meter-fill" id="meterGoodFill" style="--width:0%;--meter-color:var(--good)"></div></div></div>
+                  <div class="meter-row"><div class="meter-meta"><span><i class="status-symbol warning">!</i>Menipis</span><strong id="meterWarnLabel">0 SKU · 0%</strong></div><div class="meter-track"><div class="meter-fill" id="meterWarnFill" style="--width:0%;--meter-color:var(--warning)"></div></div></div>
+                  <div class="meter-row"><div class="meter-meta"><span><i class="status-symbol critical">×</i>Kritis</span><strong id="meterCritLabel">0 SKU · 0%</strong></div><div class="meter-track"><div class="meter-fill" id="meterCritFill" style="--width:0%;--meter-color:var(--critical)"></div></div></div>
+                  <div style="display:flex;align-items:center;gap:8px;margin-top:3px;color:var(--muted);font-size:9px"><span data-icon="spark"></span> Jalankan audit untuk memperbarui rekomendasi stok.</div>
+                </div>
+              </div>
+              <div class="health-legend">
+                <span class="legend-item"><i class="legend-dot" style="--legend-color:var(--good)"></i>Aman · &gt; 7 hari</span>
+                <span class="legend-item"><i class="legend-dot" style="--legend-color:var(--warning)"></i>Menipis · 3–7 hari</span>
+                <span class="legend-item"><i class="legend-dot" style="--legend-color:var(--critical)"></i>Kritis · &lt; 3 hari</span>
+              </div>
+            </article>
+
+            <article class="panel activity-panel">
+              <div class="panel-header">
+                <div class="panel-title"><h3>Live agent activity</h3><p>Transparansi reasoning & tool calling.</p></div>
+                <span class="live-badge"><i></i><span id="agentStateLabel">STANDBY</span></span>
+              </div>
+              <div class="activity-list" id="activityList"></div>
+              <div class="activity-footer"><span id="activitySummary">Menunggu instruksi baru</span><button class="text-btn" data-action="open-audit" type="button">Buka riwayat lengkap <span data-icon="arrow-right"></span></button></div>
+            </article>
+          </div>
+
+          <div class="lower-grid">
+            <article class="panel trend-panel">
+              <div class="panel-header"><div class="panel-title"><h3>Pengeluaran bahan baku</h3><p>Ringkasan 7 hari terakhir · semua cabang</p></div><span class="micro-label">IDR / HARI</span></div>
+              <div class="trend-chart" id="spendChart" aria-label="Grafik pengeluaran bahan baku 7 hari terakhir"></div>
+              <div class="trend-footer"><div class="trend-total"><strong id="trendTotalValue">Rp 0</strong><span>Total pembelian dalam periode terpilih</span></div><span class="trend-legend"><i></i>Actual spend</span></div>
+            </article>
+            <article class="panel critical-panel">
+              <div class="panel-header"><div class="panel-title"><h3>Perlu tindakan</h3><p>Prioritas restock dari perhitungan stok, pemakaian, lead time, dan buffer.</p></div><button class="text-btn" data-action="open-inventory" type="button">Lihat semua <span data-icon="arrow-right"></span></button></div>
+              <div class="critical-list" id="criticalList"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="inventoryView" data-view-panel="inventory">
+          <div class="view-header">
+            <div>
+              <h2>Inventaris bahan baku</h2>
+              <p id="inventorySubtitle">0 SKU · saldo, pemakaian, dan stock coverage warung</p>
+            </div>
+            <div class="view-actions">
+              <button class="secondary-btn" data-action="export-inventory" type="button"><span data-icon="download"></span>Export CSV</button>
+              <button class="secondary-btn" data-action="add-inventory" type="button"><span data-icon="boxes"></span>Tambah bahan</button>
+              <button class="primary-btn" data-action="run-audit" type="button"><span class="btn-icon"><span data-icon="scan"></span></span>Audit stok</button>
+            </div>
+          </div>
+
+          <article class="panel table-panel">
+            <div class="table-toolbar"><div class="table-toolbar-left"><strong id="inventoryCount">0</strong><span>SKU terpantau</span></div><div class="table-toolbar-right"><div class="input-wrap"><span data-icon="search"></span><input class="input-control" id="inventorySearch" type="search" placeholder="Cari bahan atau SKU..." /></div><select class="select-control" id="statusFilter" aria-label="Filter status"><option value="all">Semua status</option><option value="critical">Kritis</option><option value="warning">Menipis</option><option value="good">Aman</option><option value="insufficient">Belum cukup data</option></select></div></div>
+            <div class="table-wrap"><table aria-label="Tabel inventaris bahan baku warung"><thead><tr><th>Item</th><th>Stok saat ini</th><th>Hari stok bertahan</th><th>Pemakaian / hari</th><th>Status</th><th>Update terakhir</th></tr></thead><tbody id="inventoryRows"></tbody></table></div>
+          </article>
+        </section>
+
+        <section class="view" id="procurementView" data-view-panel="procurement">
+          <div class="view-header">
+            <div>
+              <h2>Pembelian Bahan Baku</h2>
+              <p>Catat belanja bahan baku harian. Stok di menu Inventaris akan otomatis bertambah.</p>
+            </div>
+            <div class="view-actions">
+              <button class="secondary-btn" data-action="export-purchases" type="button"><span data-icon="download"></span>Export CSV</button>
+              <button class="primary-btn" id="openPurchaseBtn" type="button"><span class="btn-icon"><span data-icon="cart"></span></span>Tambah Pembelian</button>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr;gap:16px">
+            <article class="panel seller-form-panel">
+              <div class="panel-header">
+                <div class="panel-title">
+                  <h3>Tambah Pembelian</h3>
+                  <p>Isi detail belanja bahan baku baru.</p>
+                </div>
+              </div>
+              <form id="purchaseForm" class="market-form" style="padding:18px;display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:12px;align-items:end">
+                <label class="form-label">Nama Bahan Baku
+                  <input id="purchaseName" list="inventoryNameList" required placeholder="Contoh: Beras Premium, Telur, Minyak" />
+                  <datalist id="inventoryNameList"></datalist>
+                </label>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                  <label class="form-label">Jumlah Pembelian
+                    <input id="purchaseQty" type="number" step="any" min="0.1" required placeholder="5" />
+                  </label>
+                  <label class="form-label">Satuan
+                    <input id="purchaseUnit" required placeholder="kg / liter / pcs" value="kg" />
+                  </label>
+                </div>
+                <label class="form-label">Harga Pembelian (Total Rp)
+                  <input id="purchasePrice" type="number" min="0" required placeholder="75000" />
+                </label>
+                <label class="form-label">Tempat Pembelian
+                  <input id="purchaseStore" required placeholder="Contoh: Pasar Induk / Toko Sembako" />
+                </label>
+                <button class="primary-btn" type="submit" style="width:100%;justify-content:center;height:42px">
+                  <span class="btn-icon"><span data-icon="check"></span></span>Simpan & Tambah Stok
+                </button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header" style="flex-wrap:wrap;gap:10px">
+                <div class="panel-title">
+                  <h3>Riwayat Pembelian</h3>
+                  <p id="purchaseSummaryText">Total pengeluaran tercatat: Rp 0</p>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  <input class="input-control" id="purchaseDateFilter" type="date" aria-label="Cari berdasarkan tanggal" style="height:36px;padding:0 10px" />
+                  <button class="secondary-btn" id="resetPurchaseDateFilter" type="button" style="height:36px;padding:0 12px;font-size:12px">Reset</button>
+                  <span class="micro-label" id="purchaseCountLabel">0 TRANSAKSI</span>
+                </div>
+              </div>
+              <div style="overflow-x:auto">
+                <table class="data-table" style="width:100%;min-width:600px">
+                  <thead>
+                    <tr>
+                      <th>Tanggal</th>
+                      <th>Nama Bahan Baku</th>
+                      <th>Jumlah</th>
+                      <th>Tempat Pembelian</th>
+                      <th style="text-align:right">Harga</th>
+                    </tr>
+                  </thead>
+                  <tbody id="purchaseHistoryBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="auditView" data-view-panel="audit">
+          <div class="view-header">
+            <div>
+              <h2>Riwayat Aktivitas</h2>
+              <p>Semua catatan aktivitas penting penjual, perubahan stok, menu, dan pesanan di dalam sistem.</p>
+            </div>
+            <div class="view-actions">
+              <button class="secondary-btn" data-action="export-audit" type="button"><span data-icon="download"></span>Export CSV</button>
+              <button class="primary-btn" data-action="run-audit" type="button"><span class="btn-icon"><span data-icon="scan"></span></span>Cek stok sekarang</button>
+            </div>
+          </div>
+
+          <article class="panel audit-log-panel" style="grid-column:1 / -1">
+            <div class="panel-header">
+              <div class="panel-title">
+                <h3>Catatan Aktivitas Toko</h3>
+                <p>Urutan terbaru di atas · otomatis mencatat aksi penting pemilik & operasional.</p>
+              </div>
+              <span class="micro-label" id="auditEventCount">0 AKTIVITAS</span>
+            </div>
+            <div class="audit-toolbar" style="flex-wrap:wrap;gap:10px">
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button class="filter-chip active" type="button" data-activity-filter="all">Semua</button>
+                <button class="filter-chip" type="button" data-activity-filter="stok">Stok & Inventaris</button>
+                <button class="filter-chip" type="button" data-activity-filter="po">Belanja & PO</button>
+                <button class="filter-chip" type="button" data-activity-filter="menu">Menu & Diskon</button>
+                <button class="filter-chip" type="button" data-activity-filter="order">Pesanan</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <input class="input-control" id="auditDateFilter" type="date" aria-label="Cari aktivitas berdasarkan tanggal" style="height:34px;padding:0 10px" />
+                <button class="secondary-btn" id="resetAuditDateFilter" type="button" style="height:34px;padding:0 10px;font-size:12px">Reset</button>
+                <button class="text-btn" data-action="clear-audit" type="button">Bersihkan riwayat</button>
+              </div>
+            </div>
+
+            <div class="activity-list" id="auditActivityList" style="max-height:none"></div>
+          </article>
+        </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="chart-tooltip" id="chartTooltip" role="status" aria-live="polite"><strong></strong><span></span></div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <div class="modal-root" id="modalRoot" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="script.js"></script>
+  <script src="marketplace.js"></script>
+</body>
+</html>

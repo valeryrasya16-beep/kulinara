@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#A93632" />
+  <title>KULINARA — Marketplace Pelanggan</title>
+  <meta name="description" content="Temukan makanan favorit dari warung terdekat dengan KULINARA." />
+  <link rel="stylesheet" href="customer-style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="icon" type="image/jpeg" href="../logo.jpeg" />
+<link rel="apple-touch-icon" href="../logo.jpeg" />
+</head>
+<body class="portal-body">
+  <header class="portal-header">
+    <a class="portal-brand" href="#top" aria-label="KULINARA beranda">
+      <span class="brand-mark"><img src="../logo.jpeg" alt="KULINARA" /></span>
+      <span class="brand-copy"><strong>KULINARA</strong><small>Customer Marketplace</small></span>
+    </a>
+
+    <nav class="portal-nav" aria-label="Navigasi utama">
+      <a class="active" href="#marketplace">Marketplace</a>
+      <a href="#nearby">Warung sekitar</a>
+      <a href="#maps">Peta warung</a>
+      <a href="#orders">Pesanan saya</a>
+    </nav>
+
+    <div class="portal-actions">
+      <button class="portal-ghost location-control" id="locationButton" type="button">
+        <span aria-hidden="true">⌖</span><span id="locationLabel">Gunakan lokasi</span>
+      </button>
+      <button class="portal-ghost account-control" id="accountButton" type="button">
+        <span aria-hidden="true">◯</span><span id="accountLabel">Masuk / Daftar</span>
+      </button>
+      <button class="portal-primary cart-control" id="cartButton" type="button">
+        <span aria-hidden="true">▱</span> Keranjang <b id="cartCount">0</b>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="portal-main">
+    <section class="customer-hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <span class="portal-kicker">MAKAN ENAK, STOK TERJAGA</span>
+        <h1 id="heroTitle">Cari makan yang <em>tepat</em> untukmu.</h1>
+        <p>Temukan warung terdekat, harga terbaik, dan menu diskon yang masih tersedia—semua dari satu tempat.</p>
+        <form class="hero-search" id="heroSearchForm" role="search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="heroSearch" type="search" autocomplete="off" placeholder="Cari makanan, warung, atau kategori..." aria-label="Cari makanan atau warung" />
+          <button class="portal-primary" type="submit">Cari sekarang</button>
+        </form>
+        <div class="hero-suggestions" aria-label="Pencarian populer">
+          <span>Coba cari:</span>
+          <button type="button" data-search-suggestion="ayam geprek">Ayam geprek</button>
+          <button type="button" data-search-suggestion="diskon">Menu diskon</button>
+          <button type="button" data-search-suggestion="minuman">Minuman</button>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Ringkasan marketplace">
+        <div class="hero-orb"><span>✦</span></div>
+        <div class="hero-floating-card hero-floating-card--top">
+          <span class="mini-icon mini-icon--green">✓</span>
+          <div><strong>Stok real-time</strong><small>Menu tersedia hari ini</small></div>
+        </div>
+        <div class="hero-floating-card hero-floating-card--bottom">
+          <span class="mini-icon mini-icon--orange">%</span>
+          <div><strong>Hemat sampai 30%</strong><small>Diskon dari warung pilihan</small></div>
+        </div>
+        <div class="hero-stamp"><strong>24</strong><span>menu siap<br>diantar</span></div>
+      </div>
+    </section>
+
+    <section id="marketplace" class="marketplace-section" aria-labelledby="marketplaceTitle">
+      <div class="section-heading section-heading--filter">
+        <div>
+          <span class="portal-kicker">JELAJAHI MENU</span>
+          <h2 id="marketplaceTitle">Pilih sesuai mood-mu</h2>
+        </div>
+        <span class="live-indicator"><i></i> Data diperbarui langsung</span>
+      </div>
+
+      <div class="market-toolbar" aria-label="Filter pencarian">
+        <label class="toolbar-search">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="Cari makanan atau warung..." aria-label="Cari makanan atau warung" />
+        </label>
+        <label class="filter-field">
+          <span>Kategori</span>
+          <select id="categoryFilter" aria-label="Filter kategori">
+            <option value="">Semua kategori</option>
+          </select>
+        </label>
+        <label class="filter-field filter-field--location">
+          <span>Area warung</span>
+          <input id="locationFilter" type="search" autocomplete="off" placeholder="Contoh: Tebet" aria-label="Filter lokasi warung" />
+        </label>
+        <label class="filter-field">
+          <span>Harga</span>
+          <select id="priceFilter" aria-label="Filter harga">
+            <option value="">Semua harga</option>
+            <option value="10000">Di bawah Rp10 ribu</option>
+            <option value="15000">Di bawah Rp15 ribu</option>
+            <option value="20000">Di bawah Rp20 ribu</option>
+            <option value="25000">Di bawah Rp25 ribu</option>
+          </select>
+        </label>
+        <label class="filter-field">
+          <span>Jarak</span>
+          <select id="distanceFilter" aria-label="Filter jarak warung">
+            <option value="">Semua jarak</option>
+            <option value="1">Maks. 1 km</option>
+            <option value="3">Maks. 3 km</option>
+            <option value="5">Maks. 5 km</option>
+          </select>
+        </label>
+        <label class="discount-toggle">
+          <input id="discountFilter" type="checkbox" />
+          <span class="toggle-ui" aria-hidden="true"></span>
+          <span>Diskon aktif</span>
+        </label>
+        <button class="filter-reset" id="resetFilters" type="button">Reset</button>
+      </div>
+      <div class="filter-summary" id="filterSummary" aria-live="polite"></div>
+    </section>
+
+    <section id="searchResults" class="portal-section search-results-section" aria-labelledby="searchResultsTitle" hidden>
+      <div class="section-heading">
+        <div><span class="portal-kicker">HASIL PENCARIAN</span><h2 id="searchResultsTitle">Menu yang cocok untukmu</h2></div>
+        <button class="text-link" id="clearSearchResults" type="button">Hapus filter <span aria-hidden="true">×</span></button>
+      </div>
+      <div id="searchResultsGrid" class="customer-menu-grid"></div>
+      <div id="emptySearchState" class="empty-state" hidden>
+        <div class="empty-state-icon" aria-hidden="true">⌕</div>
+        <h3>Belum ada menu yang cocok</h3>
+        <p>Coba kata kunci lain atau longgarkan filter harga dan jarak.</p>
+        <button class="portal-primary" type="button" data-action="reset-filters">Tampilkan semua menu</button>
+      </div>
+    </section>
+
+    <section class="customer-overview-grid" aria-label="Ringkasan pilihan makanan">
+      <div class="curated-column">
+        <div class="section-heading">
+          <div><span class="portal-kicker">DIPILIH UNTUKMU</span><h2>Rekomendasi hari ini</h2></div>
+          <button class="text-link" type="button" data-scroll-to="popular">Lihat semua <span aria-hidden="true">→</span></button>
+        </div>
+        <div id="recommendedGrid" class="customer-menu-grid customer-menu-grid--featured"></div>
+      </div>
+      <aside class="customer-chat" aria-labelledby="chatTitle">
+        <div class="chat-title">
+          <span class="chat-avatar" aria-hidden="true">✦</span>
+          <div><strong id="chatTitle">KULINARA</strong><small>Asisten pencari makanan</small></div>
+          <span class="chat-online"><i></i> online</span>
+        </div>
+        <div class="chat-log" id="chatLog" aria-live="polite">
+          <p class="chat-ai">Halo! Tanyakan apa saja, misalnya “cari makanan di bawah 15 ribu” atau “ada menu yang sedang diskon?”</p>
+        </div>
+        <div class="chat-prompts">
+          <button type="button" data-chat-prompt="Apa menu yang sedang diskon?">Menu diskon</button>
+          <button type="button" data-chat-prompt="Cari yang paling murah">Paling murah</button>
+        </div>
+        <form id="chatForm" class="chat-input">
+          <input id="chatInput" type="text" autocomplete="off" placeholder="Tanya rekomendasi..." aria-label="Tanya rekomendasi makanan" />
+          <button type="submit" aria-label="Kirim pertanyaan">↑</button>
+        </form>
+      </aside>
+    </section>
+
+    <section id="nearby" class="portal-section" aria-labelledby="nearbyTitle">
+      <div class="section-heading">
+        <div><span class="portal-kicker">PALING DEKAT DENGANMU</span><h2 id="nearbyTitle">Warung sekitar</h2></div>
+        <button class="text-link" type="button" data-filter-distance="3">Dalam radius 3 km <span aria-hidden="true">→</span></button>
+      </div>
+      <div id="nearbyGrid" class="shop-grid"></div>
+    </section>
+
+    <section id="maps" class="portal-section" aria-labelledby="mapsTitle">
+      <div class="section-heading">
+        <div><span class="portal-kicker">PETA WARUNG</span><h2 id="mapsTitle">Lihat lokasi langsung</h2></div>
+        <div class="map-section-actions"><span class="section-note">Peta Google Maps di dalam marketplace</span><button class="portal-primary map-location-button" id="mapLocationButton" type="button" onclick="window.useCustomerLocation && window.useCustomerLocation()"><span aria-hidden="true">⌖</span>Gunakan lokasi saya</button></div>
+      </div>
+            <div class="customer-map-layout">
+        <div class="customer-map-frame" id="customerMapFrame">
+          <button class="map-my-location" id="mapMyLocationButton" type="button" aria-label="Pusatkan peta ke lokasi saya" title="Lokasi saya" onclick="window.useCustomerLocation && window.useCustomerLocation()"><span aria-hidden="true">⌾</span></button>
+          <div id="liveLeafletMap" style="width:100%;height:100%;min-height:360px;z-index:1;"></div>
+        </div>
+        <div class="customer-map-list" id="customerMapList"></div>
+      </div>
+
+    </section>
+
+    <section id="cheapest" class="portal-section" aria-labelledby="cheapestTitle">
+      <div class="section-heading">
+        <div><span class="portal-kicker">HARGA BERSAHABAT</span><h2 id="cheapestTitle">Enak tanpa bikin boros</h2></div>
+        <button class="text-link" type="button" data-filter-price="15000">Di bawah Rp15 ribu <span aria-hidden="true">→</span></button>
+      </div>
+      <div id="cheapestGrid" class="customer-menu-grid"></div>
+    </section>
+
+    <section id="discounts" class="portal-section portal-section--highlight" aria-labelledby="discountTitle">
+      <div class="section-heading">
+        <div><span class="portal-kicker">WAKTU TERBATAS</span><h2 id="discountTitle">Menu diskon hari ini</h2></div>
+        <span class="section-note">Harga spesial selama stok masih ada</span>
+      </div>
+      <div id="discountGrid" class="customer-menu-grid"></div>
+    </section>
+
+    <section id="popular" class="portal-section" aria-labelledby="popularTitle">
+      <div class="section-heading">
+        <div><span class="portal-kicker">FAVORIT PELANGGAN</span><h2 id="popularTitle">Menu paling populer</h2></div>
+        <span id="resultCount" class="result-count">0 menu tersedia</span>
+      </div>
+      <div id="popularGrid" class="customer-menu-grid"></div>
+    </section>
+
+    <section id="orders" class="portal-section portal-orders" aria-labelledby="ordersTitle">
+      <div class="section-heading">
+        <div><span class="portal-kicker">PESANAN SAYA</span><h2 id="ordersTitle">Riwayat pesanan</h2></div>
+        <button class="portal-ghost portal-ghost--small" id="refreshOrders" type="button"><span aria-hidden="true">↻</span> Refresh</button>
+      </div>
+      <div class="order-tabs" role="tablist" aria-label="Filter status pesanan">
+  <button class="order-tab is-active" type="button" role="tab" aria-selected="true" data-order-tab="all">Semua</button>
+  <button class="order-tab" type="button" role="tab" aria-selected="false" data-order-tab="received">Pesanan diterima</button>
+  <button class="order-tab" type="button" role="tab" aria-selected="false" data-order-tab="processing">Diproses</button>
+  <button class="order-tab" type="button" role="tab" aria-selected="false" data-order-tab="ready">Siap diambil</button>
+  <button class="order-tab" type="button" role="tab" aria-selected="false" data-order-tab="completed">Selesai</button>
+  <button class="order-tab" type="button" role="tab" aria-selected="false" data-order-tab="cancelled">Dibatalkan</button>
+</div>
+
+      <div id="ordersList" class="portal-order-list"></div>
+      <div id="ordersEmpty" class="empty-state empty-state--orders" hidden>
+        <div class="empty-state-icon" aria-hidden="true">▱</div>
+        <h3>Belum ada pesanan</h3>
+        <p>Pesananmu akan muncul di sini setelah checkout.</p>
+        <a class="portal-primary inline-button" href="#marketplace">Cari makanan</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="portal-footer">
+    <div><strong>KULINARA</strong><span>Marketplace makanan lokal yang membantu warung mengurangi stok terbuang.</span></div>
+    <div class="footer-meta"><span>Sandbox payment aktif</span><span>© 2026 KULINARA</span></div>
+  </footer>
+
+  <div id="portalModal" class="portal-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" aria-label="Tutup" data-close-modal="true">×</button>
+      <div id="modalContent" class="modal-content"></div>
+    </div>
+  </div>
+  <div id="portalToast" class="portal-toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript-message">Aktifkan JavaScript untuk menggunakan marketplace, keranjang, dan pembayaran sandbox.</div>
+  </noscript>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="customer.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#A93632" />
+    <title>KULINARA — Admin Console</title>
+    <meta name="description" content="Admin console KULINARA untuk operasional marketplace." />
+    <link rel="stylesheet" href="portal.css" />
+    <link rel="icon" type="image/jpeg" href="../logo.jpeg" />
+<link rel="apple-touch-icon" href="../logo.jpeg" />
+  </head>
+  <body class="admin-body">
+    <header class="portal-header admin-header">
+      <a class="portal-brand" href="index.html" aria-label="KULINARA Admin Console">
+        <span class="brand-mark"><img src="../logo.jpeg" alt="KULINARA" /></span>
+        <span class="brand-copy"><strong>KULINARA</strong><small>Admin Console</small></span>
+      </a>
+
+      <nav class="portal-nav" aria-label="Navigasi utama">
+        <a href="../customer.html">Marketplace</a>
+        <a href="../seller/index.html">Seller</a>
+        <a class="active" href="index.html">Admin</a>
+      </nav>
+
+      <div class="portal-actions">
+        <span class="admin-environment"><i></i> Sandbox</span>
+        <button class="portal-ghost" id="adminLogin" type="button"><span aria-hidden="true">◯</span> Login admin</button>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <section class="admin-hero" aria-labelledby="adminTitle">
+        <div class="admin-hero-copy">
+          <span class="portal-kicker">OPERATIONS CONTROL</span>
+          <h1 id="adminTitle">Semua aktivitas dalam satu <em>layar.</em></h1>
+          <p>Verifikasi warung, pantau transaksi, dan jaga kualitas marketplace KULINARA dengan data yang mudah dibaca.</p>
+          <div class="admin-hero-actions">
+            <button class="portal-primary" id="refreshAdminHero" type="button">Sinkronkan data <span aria-hidden="true">↻</span></button>
+            <a class="portal-ghost" href="#transactions">Lihat transaksi <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="admin-hero-art" aria-hidden="true">
+          <div class="hero-grid-lines"></div>
+          <div class="admin-orb"><span>✦</span></div>
+          <div class="admin-orb-card admin-orb-card--top"><i>✓</i><div><strong>System healthy</strong><small>Semua modul merespons</small></div></div>
+          <div class="admin-orb-card admin-orb-card--bottom"><i>↗</i><div><strong>Webhook aktif</strong><small>QRIS sandbox tersambung</small></div></div>
+        </div>
+      </section>
+
+      <section id="adminSecureArea" class="admin-data-shell is-locked" aria-label="Data admin terkunci">
+        <div class="admin-lock-overlay" id="adminLockOverlay" role="status" aria-live="polite">
+          <div class="admin-lock-card">
+            <span class="admin-lock-icon" aria-hidden="true">⌕</span>
+            <span class="portal-kicker">ADMIN ACCESS</span>
+            <h2>Login untuk membuka data</h2>
+            <p>Statistik warung, menu, dan transaksi disamarkan sampai akun admin berhasil diverifikasi.</p>
+            <button class="portal-primary" id="unlockAdmin" type="button">Login admin <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      <section class="admin-stats" id="adminStats" aria-label="Ringkasan operasional"></section>
+
+      <section class="admin-toolbar" aria-label="Filter data admin">
+        <div class="admin-toolbar-copy"><span class="portal-kicker">LIVE OVERVIEW</span><strong>Ringkasan marketplace</strong><small id="dataSourceState">Memuat data...</small></div>
+        <label class="admin-search"><span aria-hidden="true">⌕</span><input id="adminSearch" type="search" placeholder="Cari warung, menu, atau order..." autocomplete="off" aria-label="Cari data admin" /></label>
+        <label class="admin-select"><span>Status order</span><select id="orderStatusFilter" aria-label="Filter status order"><option value="ALL">Semua status</option><option value="PENDING">Menunggu pembayaran</option><option value="PAID">Sudah dibayar</option><option value="PROCESSING">Diproses</option><option value="COMPLETED">Selesai</option><option value="CANCELLED">Dibatalkan</option></select></label>
+        <button class="portal-ghost admin-refresh" id="refreshAdmin" type="button"><span aria-hidden="true">↻</span> Refresh</button>
+      </section>
+
+      <section class="admin-grid admin-grid--top">
+        <article class="admin-panel">
+          <div class="admin-panel-head">
+            <div><span class="portal-kicker">MARKETPLACE</span><h2>Warung terdaftar</h2><p>Validasi partner yang tampil di marketplace pelanggan.</p></div>
+            <span class="admin-panel-count" id="warungCount">0 warung</span>
+          </div>
+          <div id="warungList" class="admin-list"></div>
+        </article>
+
+        <article class="admin-panel">
+          <div class="admin-panel-head">
+            <div><span class="portal-kicker">MODERATION</span><h2>Menu aktif</h2><p>Pantau stok dan visibilitas menu secara cepat.</p></div>
+            <span class="admin-panel-count" id="menuCount">0 menu</span>
+          </div>
+          <div id="menuList" class="admin-list"></div>
+        </article>
+      </section>
+
+      <section id="transactions" class="admin-panel admin-panel--transactions">
+        <div class="admin-panel-head">
+          <div><span class="portal-kicker">TRANSACTIONS</span><h2>Order terbaru</h2><p>Status pembayaran disinkronkan dari payment gateway.</p></div>
+          <div class="admin-transaction-meta"><span class="admin-status"><i></i><span id="paymentGatewayState">Gateway siap</span></span><span id="orderCountLabel">0 order</span></div>
+        </div>
+        <div class="admin-order-table" id="adminOrders"></div>
+        <div class="admin-empty" id="adminOrdersEmpty" hidden><span aria-hidden="true">▱</span><strong>Belum ada transaksi</strong><small>Order pelanggan akan tampil di sini.</small></div>
+      </section>
+
+      <section class="admin-insight-grid">
+        <article class="admin-insight-card"><span class="insight-icon">⌁</span><div><span class="portal-kicker">DATA QUALITY</span><h3>Moderasi terjaga</h3><p>Menu tidak tersedia otomatis disembunyikan dari rekomendasi pelanggan.</p></div></article>
+        <article class="admin-insight-card"><span class="insight-icon insight-icon--promo">%</span><div><span class="portal-kicker">PAYMENT</span><h3>Webhook terverifikasi</h3><p>Order hanya diteruskan ke warung setelah status gateway berubah menjadi paid.</p></div></article>
+      </section>
+      </section>
+    </main>
+
+    <div id="adminModal" class="admin-modal" aria-hidden="true">
+      <div class="admin-modal-backdrop" data-close-admin-modal="true"></div>
+      <div class="admin-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+        <button class="admin-modal-close" type="button" aria-label="Tutup" data-close-admin-modal="true">×</button>
+        <div id="adminModalContent"></div>
+      </div>
+    </div>
+    <div id="portalToast" class="portal-toast" role="status" aria-live="polite"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../seller/config.js"></script>
+    <script src="../seller/supabase-client.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>
